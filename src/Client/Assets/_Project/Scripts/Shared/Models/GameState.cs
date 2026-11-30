@@ -65,7 +65,7 @@ namespace _Project.Scripts.Shared.Models
                 bool eliminated = !track.ContainsLane(runnerCell.Lane) || track.HasWall(runnerCell);
                 if (eliminated && result != GameResult.Winner(1 - i))
                 {
-                    throw new ArgumentException("Позиция не соотвествует результату.", nameof(result));
+                    throw new ArgumentException("Позиция не соответствует результату.", nameof(result));
                 }
             }
             

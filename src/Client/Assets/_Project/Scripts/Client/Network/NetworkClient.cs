@@ -86,30 +86,30 @@ public class NetworkClient : MonoBehaviour
     
     public void Disconnect()
     {
-        WebSocket conection = socket;
+        WebSocket connection = socket;
         socket = null;
-        if (conection != null)
+        if (connection != null)
         {
-            _ = CloseAsync(conection);
+            _ = CloseAsync(connection);
         }
     }
 
-    private static async Task CloseAsync(WebSocket conection)
+    private static async Task CloseAsync(WebSocket connection)
     {
         try
         {
-            if (conection.State == WebSocketState.Open)
+            if (connection.State == WebSocketState.Open)
             {
-                Task closing = conection.Close();
+                Task closing = connection.Close();
                 if (await Task.WhenAny(closing, Task.Delay(2000)) != closing)
                 {
-                    conection.CancelConnection();
+                    connection.CancelConnection();
                 }
                 await closing;
             }
             else
             {
-                conection.CancelConnection();
+                connection.CancelConnection();
             }
         }
         catch (Exception ex)
@@ -118,9 +118,9 @@ public class NetworkClient : MonoBehaviour
         }
     }
 
-    private void Fail(WebSocket conection, string reason)
+    private void Fail(WebSocket connection, string reason)
     {
-        if (conection != socket)
+        if (connection != socket)
         {
             return;
         }
@@ -129,9 +129,9 @@ public class NetworkClient : MonoBehaviour
         ConnectionLost?.Invoke(reason);
     }
 
-    private void Receive(WebSocket conection, byte[] bytes)
+    private void Receive(WebSocket connection, byte[] bytes)
     {
-        if (conection != socket)
+        if (connection != socket)
         {
             return;
         }
@@ -141,16 +141,16 @@ public class NetworkClient : MonoBehaviour
         {
             message = Message.Decode(Utf8.GetString(bytes));
         }
-        catch (Exception ex) when (ex is JsonException || ex is DecoderExceptionFallback)
+        catch (Exception ex) when (ex is JsonException || ex is DecoderFallbackException)
         {
-            Fail(conection, $"Неккоректный ответ сервера. {ex.Message}");
+            Fail(connection, $"Некорректный ответ сервера. {ex.Message}");
             return;
         }
         
         Traffic.RecordReceived(message.Type, bytes.Length);
         MessageReceived?.Invoke(message);
         LogTraffic("RECV", message, bytes.Length);
-        if (conection == socket)
+        if (connection == socket)
         {
             TrafficUpdated?.Invoke();
         }
