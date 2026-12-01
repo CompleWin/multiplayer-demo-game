@@ -1,0 +1,13 @@
+# Unity builds
+[Bb]uild/
+[Bb]uilds/
+
+# .NET build artifacts
+[Bb]in/
+[Oo]bj/
+
+# IDE & OS
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
