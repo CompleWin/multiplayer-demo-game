@@ -1,0 +1,25 @@
+# .NET build artifacts
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+publish/
+
+# IDE and editor files
+.idea/
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Logs and temporary files
+*.log
+*.tmp
+*.cache
+*.pidb
+*.pdb
+TestResults/
