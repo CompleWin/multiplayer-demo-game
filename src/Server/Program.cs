@@ -4,6 +4,8 @@ using Newtonsoft.Json;
 using Server;
 using _Project.Scripts.Shared.Protocol;
 
+Console.OutputEncoding = Encoding.UTF8;
+
 var builder = WebApplication.CreateBuilder(args);
 if (string.IsNullOrEmpty(builder.Configuration["urls"]))
 {
